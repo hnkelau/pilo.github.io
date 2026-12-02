@@ -1,29 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PILO.AI</title>
-    <style>
-        body {
-            margin: 0;
-            overflow: hidden;
-            background-color: black;
-        }
-        canvas {
-            display: block;
-        }
-    </style>
-    <script>
-        !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-        posthog.init('phc_mG8WA4quz9lavj65DAVaTJjBGA2POxTJ3I6ou1OMdKx', {
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pilo · Data Engineering</title>
+<meta name="description" content="Pilo is a freelance data consultancy: data engineering, data management, data strategy and AI interfaces. 10 years’ experience making data easy to collect, use and trust.">
+<link rel="canonical" href="https://pilo.ai/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<!-- Open Graph / Twitter: what LinkedIn, Slack, X etc. show when the link is shared.
+     og:image must be an absolute URL, so this only resolves once deployed to pilo.ai. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pilo.ai/">
+<meta property="og:title" content="Pilo · Data Engineering">
+<meta property="og:description" content="Freelance data consultancy. 10 years’ experience making data easy to collect, use and trust.">
+<meta property="og:image" content="https://pilo.ai/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 24px;
+         font-family: Inter, system-ui, sans-serif; background: #fff; color: #111; -webkit-font-smoothing: antialiased; }
+  /* letter-spacing also adds space after the last letter; matching left padding keeps "PILO" truly centred */
+  h1 { font-size: 32px; font-weight: 500; letter-spacing: 0.3em; padding-left: 0.3em; text-transform: uppercase; margin-bottom: 40px; }
+
+  .rot, .static { font-size: clamp(22px, 4vw, 34px); line-height: 1.3; letter-spacing: -0.02em; font-weight: 400; }
+
+  /* Stacked: "Data" and the typed word sit on separate, independently centred lines.
+     The fixed height stops the layout jumping when the word is fully deleted. */
+  .fixed, .slot { display: block; height: 1.3em; white-space: nowrap; }
+
+  .caret { display: inline-block; width: 2px; height: 1em; background: currentColor; vertical-align: -0.12em;
+           margin-left: 2px; animation: blink 1s steps(1) infinite; }
+  /* steps(1) makes the caret switch on/off instantly instead of fading */
+  @keyframes blink { 50% { opacity: 0; } }
+  /* Solid caret while typing/deleting, like a real editor */
+  .typing .caret { animation: none; }
+
+  /* Shown instead of the animation for visitors who ask for reduced motion */
+  .static { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .rot { display: none; }
+    .static { display: block; line-height: 1.5; }
+  }
+
+  /* text-wrap: balance evens out line lengths when these wrap on narrow screens */
+  .track, .avail { font-size: 15px; line-height: 1.6; color: #777; text-wrap: balance; }
+  .track { margin-top: 64px; }
+  .avail { margin-top: 8px; }
+  .avail a { color: #111; text-decoration: none; }
+  .avail a:hover { text-decoration: underline; }
+
+  /* Visually hidden but read by screen readers, since the animated line is aria-hidden */
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_mG8WA4quz9lavj65DAVaTJjBGA2POxTJ3I6ou1OMdKx', {
         api_host:'https://eu.i.posthog.com',
-        person_profiles: 'always'
+        person_profiles: 'always',
+        autocapture: false,
+        capture_pageview: true,
+        capture_pageleave: false
     })
 </script>
 </head>
 <body>
-    <canvas id="canvas"></canvas>
-    <script src="script.js"></script>
+  <main>
+    <h1>Pilo</h1>
+    <p class="sr">Data Engineering, Data Management, Data Strategy, Data AI Interfaces</p>
+    <p class="rot" aria-hidden="true"><span class="fixed">Data</span><span class="slot"><span class="txt">Engineering</span><span class="caret"></span></span></p>
+    <p class="static" aria-hidden="true">Data Engineering<br>Data Management<br>Data Strategy<br>Data AI Interfaces</p>
+    <p class="track">10 years’ experience making data easy to collect, use and trust.</p>
+    <!-- Root-relative path: works from any page on pilo.ai and from a local server started in the repo root -->
+    <p class="avail">Available for freelance assignments via <a href="mailto:henrik@pilo.ai">henrik@pilo.ai</a> · <a href="/henrik_laurentz_cv.pdf" target="_blank" rel="noopener">CV</a></p>
+  </main>
+
+<script>
+  const words = ['Engineering', 'Management', 'Strategy', 'AI Interfaces'];
+  const HOLD = 2000;     // ms a finished word stays before deleting
+  const DELETE_MS = 28;  // per character
+  const TYPE_MS = 55;    // per character
+  const PAUSE_MS = 150;  // gap between fully deleted and typing the next word
+
+  const slot = document.querySelector('.slot');
+  const txt = slot.querySelector('.txt');
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    (async () => {
+      let i = 0;
+      for (;;) {
+        await sleep(HOLD);
+        i = (i + 1) % words.length;
+        slot.classList.add('typing');
+        while (txt.textContent.length) { txt.textContent = txt.textContent.slice(0, -1); await sleep(DELETE_MS); }
+        await sleep(PAUSE_MS);
+        for (let k = 1; k <= words[i].length; k++) { txt.textContent = words[i].slice(0, k); await sleep(TYPE_MS); }
+        slot.classList.remove('typing');
+      }
+    })();
+  }
+</script>
 </body>
 </html>

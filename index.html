@@ -19,10 +19,20 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<!-- Self-hosted Inter (no requests to Google). Preload starts the download before the CSS is parsed;
+     fonts are always fetched in CORS mode, so crossorigin is required even on the same origin. -->
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+  /* One variable-font file covers every weight (100–900). unicode-range matches Google's "latin" subset. */
+  @font-face {
+    font-family: Inter;
+    src: url(/fonts/inter-latin.woff2) format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
   * { margin: 0; padding: 0; box-sizing: border-box; }
   /* Two rows: content centred in the flexible top row, company footer in its own row at the bottom (never overlaps) */
   body { min-height: 100vh; display: grid; grid-template-rows: 1fr auto; place-items: center; text-align: center; padding: 24px;
@@ -57,7 +67,9 @@
   .avail a { color: #111; text-decoration: none; }
   .avail a:hover { text-decoration: underline; }
 
-  footer { padding-top: 32px; font-size: 12px; color: #aaa; letter-spacing: 0.01em; }
+  footer { padding-top: 32px; font-size: 12px; color: #aaa; letter-spacing: 0.01em; text-wrap: balance; }
+  /* Each part stays whole, so narrow screens only break the line at the dots */
+  footer span { white-space: nowrap; }
 
   /* Visually hidden but read by screen readers, since the animated line is aria-hidden */
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -83,7 +95,7 @@
     <!-- Root-relative path: works from any page on pilo.ai and from a local server started in the repo root -->
     <p class="avail">Independent consultant, available for assignments via <a href="mailto:henrik@pilo.ai">henrik@pilo.ai</a> · <a href="/henrik_laurentz_cv.pdf" target="_blank" rel="noopener">CV</a></p>
   </main>
-  <footer>Pilo AI Aktiebolag · Org.nr 559612-5376</footer>
+  <footer><span>Pilo AI Aktiebolag ·</span> <span>Org.nr 559612-5376</span><br><span>Stockholm, Sweden</span></footer>
 
 <script>
   const words = ['Engineering', 'Management', 'Strategy', 'AI Interfaces'];

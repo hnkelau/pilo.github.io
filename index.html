@@ -24,7 +24,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { min-height: 100vh; display: grid; place-items: center; text-align: center; padding: 24px;
+  /* Two rows: content centred in the flexible top row, company footer in its own row at the bottom (never overlaps) */
+  body { min-height: 100vh; display: grid; grid-template-rows: 1fr auto; place-items: center; text-align: center; padding: 24px;
          font-family: Inter, system-ui, sans-serif; background: #fff; color: #111; -webkit-font-smoothing: antialiased; }
   /* letter-spacing also adds space after the last letter; matching left padding keeps "PILO" truly centred */
   h1 { font-size: 32px; font-weight: 500; letter-spacing: 0.3em; padding-left: 0.3em; text-transform: uppercase; margin-bottom: 40px; }
@@ -56,6 +57,8 @@
   .avail a { color: #111; text-decoration: none; }
   .avail a:hover { text-decoration: underline; }
 
+  footer { padding-top: 32px; font-size: 12px; color: #aaa; letter-spacing: 0.01em; }
+
   /* Visually hidden but read by screen readers, since the animated line is aria-hidden */
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
@@ -80,6 +83,7 @@
     <!-- Root-relative path: works from any page on pilo.ai and from a local server started in the repo root -->
     <p class="avail">Independent consultant, available for assignments via <a href="mailto:henrik@pilo.ai">henrik@pilo.ai</a> · <a href="/henrik_laurentz_cv.pdf" target="_blank" rel="noopener">CV</a></p>
   </main>
+  <footer>Pilo AI Aktiebolag · Org.nr 559612-5376</footer>
 
 <script>
   const words = ['Engineering', 'Management', 'Strategy', 'AI Interfaces'];

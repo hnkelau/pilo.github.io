@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pilo · Data Engineering</title>
+<meta name="description" content="Pilo is an independent data consultancy: data engineering, data management, data strategy and AI interfaces. 10 years’ experience making data easy to collect, use and trust.">
+<link rel="canonical" href="https://pilo.ai/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pilo.ai/">
+<meta property="og:title" content="Pilo · Data Engineering">
+<meta property="og:description" content="Independent data consultancy. 10 years’ experience making data easy to collect, use and trust.">
+<meta property="og:image" content="https://pilo.ai/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  @font-face {
+    font-family: Inter;
+    src: url(/fonts/inter-latin.woff2) format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body { min-height: 100vh; min-height: 100svh; display: grid; grid-template-rows: 1fr auto; place-items: center; text-align: center; padding: 24px;
+         font-family: Inter, system-ui, sans-serif; background: #fff; color: #111; -webkit-font-smoothing: antialiased;
+         -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent; }
+
+  h1 { font-size: var(--desktop-logo); font-weight: 500; letter-spacing: 0.3em; padding-left: 0.3em; text-transform: uppercase; margin-bottom: 40px; }
+
+  .rot, .static { font-size: var(--desktop-typing); line-height: 1.3; letter-spacing: -0.02em; font-weight: 400; }
+
+  .fixed, .slot { display: block; height: 1.3em; white-space: nowrap; }
+
+  .caret { display: inline-block; width: 2px; height: 1em; background: currentColor; vertical-align: -0.12em;
+           margin-left: 2px; animation: blink 1s steps(1) infinite; }
+
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .typing .caret { animation: none; }
+
+  .static { display: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .rot { display: none; }
+    .static { display: block; line-height: 1.5; }
+  }
+
+  .track, .avail { font-size: var(--desktop-text); line-height: 1.6; color: #555; text-wrap: balance; }
+  .track { margin-top: 64px; }
+  .avail { margin-top: 8px; }
+  .avail a { color: #111; text-decoration: none; }
+  .avail a:hover { text-decoration: underline; }
+
+  footer { padding-top: 32px; font-size: var(--desktop-footer); color: #888; letter-spacing: 0.01em; text-wrap: balance; }
+
+  footer span { white-space: nowrap; }
+
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  main { will-change: transform; }
+  main, footer { position: relative; z-index: 2; pointer-events: none; text-shadow:
+    0 0 4px #fff, 0 0 4px #fff, 0 0 4px #fff, 0 0 4px #fff,
+    0 0 12px #fff, 0 0 12px #fff, 0 0 12px #fff, 0 0 12px #fff,
+    0 0 24px #fff, 0 0 24px #fff, 0 0 24px #fff, 0 0 24px #fff, 0 0 24px #fff,
+    0 0 40px #fff, 0 0 40px #fff, 0 0 40px #fff, 0 0 40px #fff, 0 0 40px #fff,
+    0 0 60px #fff, 0 0 60px #fff, 0 0 60px #fff, 0 0 60px #fff; }
+  main a, footer button, footer input { pointer-events: auto; }
+
+  main .rot { will-change: transform; text-shadow: 0 0 4px #fff, 0 0 4px #fff, 0 0 4px #fff, 0 0 16px #fff, 0 0 16px #fff, 0 0 16px #fff,
+    0 0 32px #fff, 0 0 32px #fff, 0 0 32px #fff, 0 0 50px #fff, 0 0 50px #fff; }
+
+  @media (max-width: 599px) {
+    h1 { font-size: var(--mobile-logo); margin-bottom: 18px; }
+    .rot, .static { font-size: var(--mobile-typing); }
+    .track, .avail { font-size: var(--mobile-text); }
+    .track { margin-top: 28px; }
+    footer { font-size: var(--mobile-footer); }
+  }
+</style>
+<link rel="stylesheet" href="/pipeline.css">
+<script src="/content.js"></script>
+<script>
+    !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+    posthog.init('phc_mG8WA4quz9lavj65DAVaTJjBGA2POxTJ3I6ou1OMdKx', {
+        api_host:'https://eu.i.posthog.com',
+        person_profiles: 'always',
+        autocapture: false,
+        capture_pageview: true,
+        capture_pageleave: false
+    })
+</script>
+</head>
+<body>
+  <div class="bg" aria-hidden="true"><div class="stage"><svg class="tracks"></svg><div class="pkts"></div><div class="nodes"></div></div></div>
+  <main>
+    <h1></h1>
+    <p class="sr"></p>
+    <p class="rot" aria-hidden="true"><span class="fixed"></span><span class="slot"><span class="txt"></span><span class="caret"></span></span></p>
+    <p class="static" aria-hidden="true"></p>
+    <p class="track"></p>
+    <p class="avail"><span class="avail-text"></span> <a class="email"></a> · <a class="cv" target="_blank" rel="noopener" onclick="posthog.capture('cv_downloaded')">CV</a></p>
+  </main>
+  <footer>
+    <span class="company"></span> <span class="org"></span><br><span class="city"></span>
+    <div class="lvl" role="group" aria-label="Background animation complexity"><button type="button" data-level="simple" aria-label="Simple lineage" aria-pressed="true"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 2V8"/><circle cx="5" cy="2" r="1.2"/><circle cx="5" cy="8" r="1.2"/></svg></button><button type="button" data-level="complex" aria-label="Complex lineage" aria-pressed="false"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2 2L5 5L8 2M5 5V8"/><circle cx="2" cy="2" r="1.2"/><circle cx="8" cy="2" r="1.2"/><circle cx="5" cy="8" r="1.2"/></svg></button><button type="button" data-level="very" aria-label="Very complex lineage" aria-pressed="false"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5L3.2 4.8L5 1.5M3.2 4.8L5 8.5L8.5 1.5"/><circle cx="1.5" cy="1.5" r="1.2"/><circle cx="5" cy="1.5" r="1.2"/><circle cx="8.5" cy="1.5" r="1.2"/><circle cx="3.2" cy="4.8" r="1.2"/><circle cx="5" cy="8.5" r="1.2"/></svg></button></div>
+    <div class="menu-panel" aria-hidden="true"></div>
+    <button type="button" class="burger" aria-label="Animation settings" aria-expanded="false"><svg viewBox="0 0 8 8" aria-hidden="true"><path class="bars" d="M1 1.5H7M1 4H7M1 6.5H7"/><path class="x" d="M1.5 1.5L6.5 6.5M6.5 1.5L1.5 6.5"/></svg></button>
+    <div class="scheme" role="group" aria-label="Animation colour"><button type="button" data-scheme="#c2410c" data-opacity=".385" aria-label="Ember" aria-pressed="false"><i style="--a:#fdba74;--b:#c2410c"></i></button><button type="button" data-scheme="#1e40af" data-opacity=".385" aria-label="Blueprint" aria-pressed="true"><i style="--a:#93c5fd;--b:#1e40af"></i></button><button type="button" data-scheme="#0f766e" data-opacity=".385" aria-label="Pine" aria-pressed="false"><i style="--a:#5eead4;--b:#0f766e"></i></button></div>
+    <div class="flow" role="group" aria-label="Packet influx"><button type="button" data-step="-1" aria-label="Less influx">−</button><span class="meter" role="img" aria-label="Influx 1×"><i></i><i></i><i></i></span><button type="button" data-step="1" aria-label="More influx">+</button></div>
+  </footer>
+
+<script>
+  {
+    const c = CONTENT, t = c.typing, set = (q, v) => { document.querySelector(q).textContent = v; };
+    set('main h1', c.logo);
+    set('main .sr', t.words.map((w) => `${t.prefix} ${w}`).join(', '));
+    set('main .fixed', t.prefix);
+    set('main .txt', t.words[0]);
+    document.querySelector('main .static').replaceChildren(...t.words.flatMap((w, i) => [...(i ? [document.createElement('br')] : []), `${t.prefix} ${w}`]));
+    set('main .track', c.tagline);
+    set('main .avail-text', c.availability);
+    const mail = document.querySelector('main .email');
+    mail.href = `mailto:${c.email}`; mail.textContent = c.email;
+    document.querySelector('main .cv').href = c.cv;
+    set('footer .company', `${c.footer.company} ·`);
+    set('footer .org', `Org.nr ${c.footer.orgNr}`);
+    set('footer .city', c.footer.city);
+  }
+  const words = CONTENT.typing.words;
+  const HOLD = 2000;
+  const DELETE_MS = 28;
+  const TYPE_MS = 55;
+  const PAUSE_MS = 150;
+
+  const slot = document.querySelector('.slot');
+  const txt = slot.querySelector('.txt');
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    (async () => {
+      let i = 0;
+      for (;;) {
+        await sleep(HOLD);
+        i = (i + 1) % words.length;
+        slot.classList.add('typing');
+        while (txt.textContent.length) { txt.textContent = txt.textContent.slice(0, -1); await sleep(DELETE_MS); }
+        await sleep(PAUSE_MS);
+        for (let k = 1; k <= words[i].length; k++) { txt.textContent = words[i].slice(0, k); await sleep(TYPE_MS); }
+        slot.classList.remove('typing');
+      }
+    })();
+  }
+</script>
+<script src="/pipeline.js"></script>
+</body>
+</html>
